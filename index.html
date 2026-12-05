@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tropic Cremas Medellín | Cremas de Licor Artesanales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #07140d;
+            --bg-card: #0e2418;
+            --bg-section: #0b1c13;
+            --gold-primary: #F5B82E;
+            --gold-secondary: #D48C15;
+            --cream-text: #FFF5DC;
+            --text-muted: #C8C2B4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--cream-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Modal de verificación de edad (+18) */
+        .age-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 10, 7, 0.96);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .age-box {
+            background: var(--bg-card);
+            border: 2px solid var(--gold-primary);
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .age-box img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .age-box h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .age-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .age-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-age-yes {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+            color: #07140d;
+            font-weight: 700;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-age-yes:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-age-no {
+            background: transparent;
+            color: var(--cream-text);
+            border: 1px solid var(--text-muted);
+            padding: 12px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        /* Barra Superior de Envíos */
+        .top-banner {
+            background: linear-gradient(90deg, var(--gold-secondary), var(--gold-primary), var(--gold-secondary));
+            color: #07140d;
+            text-align: center;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navegación */
+        header {
+            background-color: rgba(7, 20, 13, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(245, 184, 46, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+            object-fit: cover;
+        }
+
+        .brand-text span {
+            font-family: 'Pacifico', cursive;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            display: block;
+            line-height: 1.1;
+        }
+
+        .brand-text small {
+            color: var(--cream-text);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* Sección Hero / Portada */
+        .hero {
+            padding: 70px 20px 80px;
+            background: radial-gradient(circle at top right, #163826 0%, var(--bg-dark) 65%);
+            border-bottom: 1px solid rgba(245, 184, 46, 0.15);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(245, 184, 46, 0.15);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--cream-text);
+        }
+
+        .hero h1 span {
+            color: var(--gold-primary);
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.08rem;
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+            color: #07140d;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(245, 184, 46, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(245, 184, 46, 0.45);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold-primary);
+            color: #07140d;
+        }
+
+        .hero-logo-wrap {
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-logo-wrap img {
+            width: 100%;
+            max-width: 390px;
+            border-radius: 50%;
+            border: 4px solid var(--gold-primary);
+            box-shadow: 0 0 50px rgba(245, 184, 46, 0.25);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Sección Catálogo de 6 Sabores */
+        .products-section {
+            padding: 85px 20px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-header span {
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            color: var(--cream-text);
+            margin-top: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 12px auto 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(245, 184, 46, 0.25);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.55);
+        }
+
+        .product-img-box {
+            position: relative;
+            height: 360px;
+            overflow: hidden;
+            background: #050e09;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img-box img {
+            transform: scale(1.06);
+        }
+
+        .badge-volumen {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(7, 20, 13, 0.88);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .badge-origin {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold-primary);
+            color: #07140d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--gold-primary);
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 22px;
+        }
+
+        .order-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--cream-text);
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .whatsapp-dual-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #25D366, #1da851);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: opacity 0.25s, transform 0.25s;
+            text-align: center;
+        }
+
+        .btn-wa.line-2 {
+            background: linear-gradient(135deg, #128C7E, #0d6e63);
+            border: 1px solid rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-wa:hover {
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+
+        /* Sección Envíos Nacionales */
+        .shipping-section {
+            background: var(--bg-section);
+            border-top: 1px solid rgba(245, 184, 46, 0.2);
+            border-bottom: 1px solid rgba(245, 184, 46, 0.2);
+            padding: 80px 20px;
+        }
+
+        .shipping-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .shipping-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .shipping-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(245, 184, 46, 0.2);
+            border-radius: 18px;
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        .shipping-card i {
+            font-size: 2.3rem;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+        }
+
+        .shipping-card h3 {
+            font-size: 1.2rem;
+            color: var(--cream-text);
+            margin-bottom: 10px;
+        }
+
+        .shipping-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Sección Quiénes Somos */
+        .about-section {
+            padding: 85px 20px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .about-box {
+            background: linear-gradient(145deg, var(--bg-card), #091810);
+            border: 1px solid rgba(245, 184, 46, 0.3);
+            border-radius: 25px;
+            padding: 50px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img {
+            text-align: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 50%;
+            border: 3px solid var(--gold-primary);
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 0.98rem;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .highlight-pill {
+            background: rgba(245, 184, 46, 0.12);
+            border: 1px solid rgba(245, 184, 46, 0.4);
+            color: var(--cream-text);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Sección Contacto Directo */
+        .contact-cta {
+            background: radial-gradient(circle at center, #183d29 0%, var(--bg-dark) 80%);
+            padding: 75px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(245, 184, 46, 0.2);
+        }
+
+        .contact-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--gold-primary);
+            margin-bottom: 12px;
+        }
+
+        .contact-cta p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-dual-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-wa-large {
+            background: #25D366;
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .btn-wa-large.alt {
+            background: #128C7E;
+            border: 2px solid #25D366;
+        }
+
+        .btn-wa-large:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Footer */
+        footer {
+            background: #040c08;
+            padding: 40px 20px 25px;
+            text-align: center;
+            border-top: 1px solid rgba(245, 184, 46, 0.2);
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            margin: 0 12px;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+        }
+
+        .legal-warning {
+            background: rgba(245, 184, 46, 0.08);
+            border: 1px solid rgba(245, 184, 46, 0.25);
+            color: var(--gold-primary);
+            max-width: 750px;
+            margin: 0 auto 20px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .hero-container, .about-box {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero p {
+                margin: 0 auto 30px;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Verificación de Mayoría de Edad -->
+    <div class="age-modal" id="ageModal">
+        <div class="age-box">
+            <img src="logo.png" alt="Logo Tropic Cremas Medellín">
+            <h2>🔞 Bienvenido a Tropic Cremas</h2>
+            <p>Este sitio contiene bebidas alcohólicas (15% Alc. Vol.). Para ingresar debes confirmar que eres mayor de 18 años.</p>
+            <div class="age-buttons">
+                <button class="btn-age-yes" onclick="closeAgeModal()">Soy mayor de 18</button>
+                <button class="btn-age-no" onclick="window.location.href='https://www.google.com'">Salir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra Superior -->
+    <div class="top-banner">
+        🛵 DOMICILIOS EN MEDELLÍN Y ÁREA METROPOLITANA • 🇨🇴 ENVÍOS SEGUROS A TODA COLOMBIA
+    </div>
+
+    <!-- Encabezado / Menú -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <img src="logo.png" alt="Tropic Cremas Logo">
+                <div class="brand-text">
+                    <span>Tropic Cremas</span>
+                    <small>Medellín • Colombia</small>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#sabores">Nuestros Sabores</a></li>
+                <li><a href="#envios">Envíos Nacionales</a></li>
+                <li><a href="#nosotros">Quiénes Somos</a></li>
+                <li><a href="#pedir">Hacer Pedido</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Portada Principal -->
+    <section class="hero">
+        <div class="hero-container">
+            <div>
+                <span class="hero-badge">🇨🇴 Hecho con orgullo en Antioquia • 15% Alc. Vol.</span>
+                <h1>El trago cremoso que no falta en <span>tu parche</span></h1>
+                <p>Descubre nuestras 6 cremas de licor con alma tropical y textura irresistible. Perfectas para disfrutar bien frías, en las rocas o para prender cualquier celebración.</p>
+                <div class="hero-btns">
+                    <a href="#sabores" class="btn-gold"><i class="fa-solid fa-wine-bottle"></i> Ver los 6 Sabores</a>
+                    <a href="#envios" class="btn-outline">Envíos a todo el país</a>
+                </div>
+            </div>
+            <div class="hero-logo-wrap">
+                <img src="logo.png" alt="Tropic Cremas Medellín">
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de los 6 Sabores -->
+    <section class="products-section" id="sabores">
+        <div class="section-header">
+            <span>Colección Tropical</span>
+            <h2>Nuestros 6 Sabores Exclusivos</h2>
+            <p>Botellas de 1 Litro listas para compartir. Elige tu favorita y haz tu pedido directo a cualquiera de nuestras dos líneas de WhatsApp.</p>
+        </div>
+
+        <div class="products-grid">
+
+            <!-- SABOR 1: CREMA DE COCO -->
+            <article class="product-card">
+                <div class="product-img-box">
+                    <span class="badge-origin">🌴 Caribe Antioqueño</span>
+                    <span class="badge-volumen">1 Litro • 15% Vol.</span>
+                    <img src="coco.jpg" alt="Tropic Cóctel Crema de Coco">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Crema de Coco</h3>
+                        <p>El espíritu del Caribe hecho crema. Suave, dulce y refrescante con notas intensas de coco tropical que se deslizan al paladar. Ideal para tomar bien fría o con hielo picado.</p>
+                    </div>
+                    <div>
+                        <span class="order-label">📲 Pide este sabor por WhatsApp:</span>
+                        <div class="whatsapp-dual-btns">
+                            <a href="https://wa.link/or8kfw" target="_blank" class="btn-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 1
+                            </a>
+                            <a href="https://wa.link/f1csy0" target="_blank" class="btn-wa line-2">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 2
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SABOR 2: CREMA DE RON -->
+            <article class="product-card">
+                <div class="product-img-box">
+                    <span class="badge-origin">🥃 Reserva Especial</span>
+                    <span class="badge-volumen">1 Litro • 15% Vol.</span>
+                    <img src="ron.jpg" alt="Tropic Cóctel Crema de Ron">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Crema de Ron</h3>
+                        <p>El carácter cálido y aromático del ron añejo fusionado con una base láctea aterciopelada. Un equilibrio perfecto entre dulzor y cuerpo para los amantes de los clásicos caribeños.</p>
+                    </div>
+                    <div>
+                        <span class="order-label">📲 Pide este sabor por WhatsApp:</span>
+                        <div class="whatsapp-dual-btns">
+                            <a href="https://wa.link/or8kfw" target="_blank" class="btn-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 1
+                            </a>
+                            <a href="https://wa.link/f1csy0" target="_blank" class="btn-wa line-2">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 2
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SABOR 3: CREMA DE WHISKY -->
+            <article class="product-card">
+                <div class="product-img-box">
+                    <span class="badge-origin">✨ Favorito del Parche</span>
+                    <span class="badge-volumen">1 Litro • 15% Vol.</span>
+                    <img src="whisky.jpg" alt="Tropic Cóctel Crema de Whisky">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Crema de Whisky</h3>
+                        <p>Elegante, intensa y sedosa. Combina el toque robusto del whisky con sutiles notas de cacao y vainilla cremosa. Sírvela en las rocas para una experiencia inolvidable.</p>
+                    </div>
+                    <div>
+                        <span class="order-label">📲 Pide este sabor por WhatsApp:</span>
+                        <div class="whatsapp-dual-btns">
+                            <a href="https://wa.link/or8kfw" target="_blank" class="btn-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 1
+                            </a>
+                            <a href="https://wa.link/f1csy0" target="_blank" class="btn-wa line-2">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 2
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SABOR 4: CREMA DE AGUARDIENTE -->
+            <article class="product-card">
+                <div class="product-img-box">
+                    <span class="badge-origin">🤠 Orgullo Paisa</span>
+                    <span class="badge-volumen">1 Litro • 15% Vol.</span>
+                    <img src="aguardiente.jpg" alt="Tropic Cóctel Crema de Aguardiente">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Crema de Aguardiente</h3>
+                        <p>El sabor tradicional de nuestra tierra antioqueña reinventado en una crema suave y festiva. Con el toque justo de anís dulce que encanta en cada brindis.</p>
+                    </div>
+                    <div>
+                        <span class="order-label">📲 Pide este sabor por WhatsApp:</span>
+                        <div class="whatsapp-dual-btns">
+                            <a href="https://wa.link/or8kfw" target="_blank" class="btn-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 1
+                            </a>
+                            <a href="https://wa.link/f1csy0" target="_blank" class="btn-wa line-2">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 2
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SABOR 5: CREMA DE MARACUYÁ -->
+            <article class="product-card">
+                <div class="product-img-box">
+                    <span class="badge-origin">💛 Explosión Cítrica</span>
+                    <span class="badge-volumen">1 Litro • 15% Vol.</span>
+                    <img src="maracuya.jpg" alt="Tropic Cóctel Crema de Maracuyá">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Crema de Maracuyá</h3>
+                        <p>Vibrante, exótica y refrescante. El contraste perfecto entre la acidez tropical del maracuyá y nuestra crema licorera dulce. Una fiesta de sabor en cada sorbo.</p>
+                    </div>
+                    <div>
+                        <span class="order-label">📲 Pide este sabor por WhatsApp:</span>
+                        <div class="whatsapp-dual-btns">
+                            <a href="https://wa.link/or8kfw" target="_blank" class="btn-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 1
+                            </a>
+                            <a href="https://wa.link/f1csy0" target="_blank" class="btn-wa line-2">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 2
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SABOR 6: PIÑA COLADA PREMIUM -->
+            <article class="product-card">
+                <div class="product-img-box">
+                    <span class="badge-origin">🍍 Edición Premium</span>
+                    <span class="badge-volumen">1 Litro • 15% Vol.</span>
+                    <img src="pina.jpg" alt="Tropic Cóctel Piña Colada Premium">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Piña Colada Premium</h3>
+                        <p>El sabor del paraíso en cada sorbo. Una mezcla tropical cremosa con el dulzor jugoso de la piña madura y un toque suave de coco. Sírvela bien fría o con hielo para una vibra playera total.</p>
+                    </div>
+                    <div>
+                        <span class="order-label">📲 Pide este sabor por WhatsApp:</span>
+                        <div class="whatsapp-dual-btns">
+                            <a href="https://wa.link/or8kfw" target="_blank" class="btn-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 1
+                            </a>
+                            <a href="https://wa.link/f1csy0" target="_blank" class="btn-wa line-2">
+                                <i class="fa-brands fa-whatsapp"></i> Línea 2
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Sección Envíos Nacionales -->
+    <section class="shipping-section" id="envios">
+        <div class="shipping-container">
+            <div class="section-header">
+                <span>Cobertura Total</span>
+                <h2>Domicilios en Medellín y Envíos Nacionales 🇨🇴</h2>
+                <p>Llevamos el sabor de Tropic Cremas hasta la puerta de tu casa, sin importar en qué rincón de Colombia estés.</p>
+            </div>
+
+            <div class="shipping-grid">
+                <div class="shipping-card">
+                    <i class="fa-solid fa-motorcycle"></i>
+                    <h3>Domicilios Rápidos en Medellín</h3>
+                    <p>Entregas el mismo día en Medellín, Envigado, Sabaneta, Itagüí, Bello y todo el Valle de Aburrá.</p>
+                </div>
+                <div class="shipping-card">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h3>Envíos a Toda Colombia</h3>
+                    <p>Despachamos a Bogotá, Cali, Barranquilla, Eje Cafetero y todos los municipios mediante transportadoras certificadas.</p>
+                </div>
+                <div class="shipping-card">
+                    <i class="fa-solid fa-box-open"></i>
+                    <h3>Empaque Ultra Seguro</h3>
+                    <p>Cada botella viaja protegida con embalaje especializado anti-impactos para que llegue intacta a tu destino.</p>
+                </div>
+                <div class="shipping-card">
+                    <i class="fa-solid fa-snowflake"></i>
+                    <h3>Recomendación de Consumo</h3>
+                    <p>Agítala antes de servir, mantenla refrigerada y disfrútala bien fría o con bastante hielo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Quiénes Somos -->
+    <section class="about-section" id="nosotros">
+        <div class="about-box">
+            <div class="about-img">
+                <img src="logo.png" alt="Sobre Tropic Cremas Medellín">
+            </div>
+            <div class="about-content">
+                <h2>Quiénes Somos</h2>
+                <p>En <strong>Tropic Cremas Medellín</strong> nacimos con una misión clara: transformar los sabores más emblemáticos de nuestra tierra y el trópico en cremas de licor suaves, festivas y llenas de identidad.</p>
+                <p>Hechas con orgullo en Antioquia, nuestras botellas de 1 litro combinan tradición paisa con vibra caribeña para acompañar tus mejores reuniones, celebraciones, regalos y noches de parche.</p>
+                <div class="about-highlights">
+                    <span class="highlight-pill">🇨🇴 100% Hecho en Antioquia</span>
+                    <span class="highlight-pill">🥂 15% Alc. Vol.</span>
+                    <span class="highlight-pill">✨ Textura Ultra Cremosa</span>
+                    <span class="highlight-pill">📦 Ventas al Detal y al Por Mayor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Llamado a la Acción / Pedidos -->
+    <section class="contact-cta" id="pedir">
+        <h2>¿Listo para pedir tus Tropic Cremas?</h2>
+        <p>Escríbenos directamente a cualquiera de nuestras dos líneas oficiales de WhatsApp para cotizar envíos nacionales, combos o ventas al por mayor.</p>
+        <div class="cta-dual-buttons">
+            <a href="https://wa.link/or8kfw" target="_blank" class="btn-wa-large">
+                <i class="fa-brands fa-whatsapp"></i> Pedir en WhatsApp Línea 1
+            </a>
+            <a href="https://wa.link/f1csy0" target="_blank" class="btn-wa-large alt">
+                <i class="fa-brands fa-whatsapp"></i> Pedir en WhatsApp Línea 2
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://instagram.com/tropiccremasmedellin" target="_blank" title="Instagram @tropiccremasmedellin">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </div>
+        <div class="legal-warning">
+            🔞 PROHÍBESE EL EXPENDIO DE BEBIDAS EMBRIAGANTES A MENORES DE EDAD. EL EXCESO DE ALCOHOL ES PERJUDICIAL PARA LA SALUD.
+        </div>
+        <p>© 2026 Tropic Cremas Medellín (@tropiccremasmedellin) • Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function closeAgeModal() {
+            document.getElementById('ageModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
